@@ -23,7 +23,7 @@ export default function RecommendationTable({ recommendations }) {
     <section className="neu-flat rounded-3xl p-6 sm:p-7 space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-800">
+          <h2 className="text-base sm:text-lg font-semibold text-slate-800">
             Rincian Rekomendasi Stok Produk
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -40,12 +40,12 @@ export default function RecommendationTable({ recommendations }) {
               placeholder="Cari kode / nama produk..."
               value={cariProduk}
               onChange={(e) => setCariProduk(e.target.value)}
-              className="w-full sm:w-56 bg-transparent text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              className="w-full sm:w-56 bg-transparent text-xs sm:text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
           </div>
 
           {/* Filter 0 Unit */}
-          <label className="neu-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-slate-700 cursor-pointer select-none">
+          <label className="neu-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-medium text-slate-700 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={hanyaDibeli}
@@ -61,14 +61,14 @@ export default function RecommendationTable({ recommendations }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-300/80 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-5">Produk</th>
-                <th className="py-3.5 px-5 text-right">Modal / Unit</th>
-                <th className="py-3.5 px-5 text-right">Profit / Unit</th>
-                <th className="py-3.5 px-5 text-center">Max Demand</th>
-                <th className="py-3.5 px-5 text-center">Rekomendasi Beli</th>
-                <th className="py-3.5 px-5 text-right">Total Modal</th>
-                <th className="py-3.5 px-5 text-right">Total Profit</th>
+              <tr className="border-b border-slate-300/80 text-slate-500 text-[11px] font-medium tracking-wider">
+                <th className="py-3.5 px-5 font-medium">Produk</th>
+                <th className="py-3.5 px-5 text-right font-medium">Modal / Unit</th>
+                <th className="py-3.5 px-5 text-right font-medium">Profit / Unit</th>
+                <th className="py-3.5 px-5 text-center font-medium">Max Demand</th>
+                <th className="py-3.5 px-5 text-center font-medium">Rekomendasi Beli</th>
+                <th className="py-3.5 px-5 text-right font-medium">Total Modal</th>
+                <th className="py-3.5 px-5 text-right font-medium">Total Profit</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-300/60 text-sm">
@@ -78,12 +78,12 @@ export default function RecommendationTable({ recommendations }) {
                     <td className="py-3.5 px-5">
                       <div className="flex items-center gap-3">
                         {item.kode_produk && (
-                          <span className="px-2.5 py-1 rounded-xl neu-sm font-mono text-xs font-bold text-indigo-600 shrink-0">
+                          <span className="px-2.5 py-1 rounded-xl neu-sm font-mono text-xs font-medium text-indigo-600 shrink-0">
                             {item.kode_produk}
                           </span>
                         )}
                         <div>
-                          <p className="font-bold text-slate-800">{item.nama_produk}</p>
+                          <p className="font-medium text-slate-800">{item.nama_produk}</p>
                           {item.kategori && (
                             <p className="text-xs text-slate-500 mt-0.5">{item.kategori}</p>
                           )}
@@ -96,12 +96,12 @@ export default function RecommendationTable({ recommendations }) {
                     <td className="py-3.5 px-5 text-right font-mono text-xs sm:text-sm text-slate-600">
                       {formatRupiah(item.profit_unit)}
                     </td>
-                    <td className="py-3.5 px-5 text-center font-mono text-xs sm:text-sm font-semibold text-slate-600">
+                    <td className="py-3.5 px-5 text-center font-mono text-xs sm:text-sm text-slate-600">
                       {item.max_demand}
                     </td>
                     <td className="py-3.5 px-5 text-center">
                       <span
-                        className={`inline-block font-mono font-bold px-3 py-1 rounded-xl text-xs ${
+                        className={`inline-block font-mono font-medium px-3 py-1 rounded-xl text-xs ${
                           item.jumlah_beli > 0
                             ? 'neu-sm text-indigo-700'
                             : 'text-slate-400'
@@ -110,10 +110,10 @@ export default function RecommendationTable({ recommendations }) {
                         {item.jumlah_beli} unit
                       </span>
                     </td>
-                    <td className="py-3.5 px-5 text-right font-mono text-xs sm:text-sm font-bold text-slate-800">
+                    <td className="py-3.5 px-5 text-right font-mono text-xs sm:text-sm font-medium text-slate-800">
                       {formatRupiah(item.subtotal_modal)}
                     </td>
-                    <td className="py-3.5 px-5 text-right font-mono text-xs sm:text-sm font-bold text-teal-700">
+                    <td className="py-3.5 px-5 text-right font-mono text-xs sm:text-sm font-medium text-teal-700">
                       {formatRupiah(item.subtotal_profit)}
                     </td>
                   </tr>

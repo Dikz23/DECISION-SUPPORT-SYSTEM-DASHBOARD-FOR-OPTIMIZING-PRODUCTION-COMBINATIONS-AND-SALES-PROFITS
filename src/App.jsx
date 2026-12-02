@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { Cpu } from 'lucide-react';
-import InputForm from './components/InputForm';
-import KpiCards from './components/KpiCards';
-import ConvergenceChart from './components/ConvergenceChart';
-import RecommendationTable from './components/RecommendationTable';
+import React, { useState, useEffect } from "react";
+import { Cpu } from "lucide-react";
+import InputForm from "./components/InputForm";
+import KpiCards from "./components/KpiCards";
+import ConvergenceChart from "./components/ConvergenceChart";
+import RecommendationTable from "./components/RecommendationTable";
 
 const formatRupiah = (angka) =>
-  new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
     maximumFractionDigits: 0,
   }).format(angka || 0);
 
@@ -34,16 +34,16 @@ export default function App() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch('/api/optimize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/optimize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ modal, generasi, populasi }),
       });
-      if (!response.ok) throw new Error('Terjadi kesalahan pada server');
+      if (!response.ok) throw new Error("Terjadi kesalahan pada server");
       const data = await response.json();
       setHasil(data);
     } catch (error) {
-      alert('Gagal memproses optimasi. Pastikan server backend berjalan!');
+      alert("Gagal memproses optimasi. Pastikan server backend berjalan!");
       console.error(error);
     } finally {
       setLoading(false);
@@ -71,20 +71,14 @@ export default function App() {
               <Cpu className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-lg sm:text-xl font-extrabold text-slate-800 tracking-tight">
+              <h1 className="text-lg sm:text-xl font-semibold text-slate-800 tracking-tight">
                 OptiStock GA
               </h1>
               <p className="text-xs text-slate-500">
-                Sistem Optimasi Alokasi Stok & Profit Berbasis Algoritma Genetika
+                Sistem Optimasi Alokasi Stok & Profit Berbasis Algoritma
+                Genetika
               </p>
             </div>
-          </div>
-
-          <div className="neu-inset px-4 py-2 rounded-2xl flex items-center gap-2 self-start sm:self-auto">
-            <span className="w-2.5 h-2.5 rounded-full bg-teal-500" />
-            <span className="font-mono text-xs font-bold text-slate-700">
-              NEUMORPHISM UI
-            </span>
           </div>
         </div>
       </header>
@@ -135,7 +129,7 @@ export default function App() {
 
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <h3 className="text-xs font-bold  tracking-wider text-slate-500">
                   Grafik Profil Potensi Profit Maksimal per Produk
                 </h3>
                 <span className="text-xs text-slate-400">
@@ -194,31 +188,35 @@ export default function App() {
             <section className="neu-flat rounded-3xl p-6 sm:p-7 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-800">
+                  <h2 className="text-lg font-semibold text-slate-800">
                     Perbandingan Baseline vs Optimasi GA
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Komparasi alokasi konvensional (Baseline) dengan hasil Algoritma Genetika
+                    Komparasi alokasi konvensional (Baseline) dengan hasil
+                    Algoritma Genetika
                   </p>
                 </div>
 
-                <span className="neu-sm px-4 py-2 rounded-2xl font-mono text-xs font-bold text-teal-700 self-start sm:self-auto">
-                  +{formatRupiah(hasil.comparison.kenaikan_profit)} ({hasil.comparison.kenaikan_persen}%)
+                <span className="neu-sm px-4 py-2 rounded-2xl font-mono text-xs font-medium text-teal-700 self-start sm:self-auto">
+                  +{formatRupiah(hasil.comparison.kenaikan_profit)} (
+                  {hasil.comparison.kenaikan_persen}%)
                 </span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 {/* Grafik Perbandingan */}
                 <div className="lg:col-span-5 p-5 neu-inset rounded-2xl space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-medium tracking-wider text-slate-500">
                     Perbandingan Total Profit
                   </p>
 
                   <div className="space-y-4">
                     <div>
                       <div className="flex justify-between text-xs mb-1.5">
-                        <span className="font-semibold text-slate-600">Baseline</span>
-                        <span className="font-mono font-bold text-slate-800">
+                        <span className="font-normal text-slate-600">
+                          Baseline
+                        </span>
+                        <span className="font-mono font-medium text-slate-800">
                           {formatRupiah(hasil.comparison.baseline_profit)}
                         </span>
                       </div>
@@ -233,9 +231,9 @@ export default function App() {
                                 Math.round(
                                   (hasil.comparison.baseline_profit /
                                     Math.max(hasil.comparison.ga_profit, 1)) *
-                                    100
-                                )
-                              )
+                                    100,
+                                ),
+                              ),
                             )}%`,
                           }}
                         />
@@ -244,15 +242,17 @@ export default function App() {
 
                     <div>
                       <div className="flex justify-between text-xs mb-1.5">
-                        <span className="font-bold text-indigo-700">Optimasi GA</span>
-                        <span className="font-mono font-bold text-teal-700">
+                        <span className="font-medium text-indigo-700">
+                          Optimasi GA
+                        </span>
+                        <span className="font-mono font-semibold text-teal-700">
                           {formatRupiah(hasil.comparison.ga_profit)}
                         </span>
                       </div>
                       <div className="w-full bg-indigo-200/60 h-3.5 rounded-full overflow-hidden">
                         <div
                           className="bg-indigo-600 h-full rounded-full"
-                          style={{ width: '100%' }}
+                          style={{ width: "100%" }}
                         />
                       </div>
                     </div>
@@ -263,43 +263,49 @@ export default function App() {
                 <div className="lg:col-span-7 neu-inset rounded-2xl overflow-x-auto">
                   <table className="w-full text-sm text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-300/80 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
-                        <th className="py-3.5 px-4">Metrik</th>
-                        <th className="py-3.5 px-4 text-right">Baseline</th>
-                        <th className="py-3.5 px-4 text-right text-indigo-700">Optimasi GA</th>
+                      <tr className="border-b border-slate-300/80 text-slate-500 text-[11px] font-medium tracking-wider">
+                        <th className="py-3.5 px-4 font-medium">Metrik</th>
+                        <th className="py-3.5 px-4 text-right font-medium">Baseline</th>
+                        <th className="py-3.5 px-4 text-right font-medium text-indigo-700">
+                          Optimasi GA
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-300/60 font-mono text-xs sm:text-sm">
                       <tr>
-                        <td className="py-3.5 px-4 font-sans font-semibold text-slate-700">
+                        <td className="py-3.5 px-4 font-sans font-normal text-slate-700">
                           Modal Terpakai
                         </td>
                         <td className="py-3.5 px-4 text-right text-slate-600">
                           {formatRupiah(hasil.comparison.baseline_modal)}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-bold text-slate-800">
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-800">
                           {formatRupiah(hasil.comparison.ga_modal)}
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3.5 px-4 font-sans font-semibold text-slate-700">
+                        <td className="py-3.5 px-4 font-sans font-normal text-slate-700">
                           Total Unit Stok
                         </td>
                         <td className="py-3.5 px-4 text-right text-slate-600">
-                          {hasil.comparison.baseline_unit.toLocaleString('id-ID')} unit
+                          {hasil.comparison.baseline_unit.toLocaleString(
+                            "id-ID",
+                          )}{" "}
+                          unit
                         </td>
-                        <td className="py-3.5 px-4 text-right font-bold text-slate-800">
-                          {hasil.comparison.ga_unit.toLocaleString('id-ID')} unit
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-800">
+                          {hasil.comparison.ga_unit.toLocaleString("id-ID")}{" "}
+                          unit
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3.5 px-4 font-sans font-semibold text-slate-700">
+                        <td className="py-3.5 px-4 font-sans font-normal text-slate-700">
                           Estimasi Profit
                         </td>
                         <td className="py-3.5 px-4 text-right text-slate-600">
                           {formatRupiah(hasil.comparison.baseline_profit)}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-bold text-teal-700">
+                        <td className="py-3.5 px-4 text-right font-semibold text-teal-700">
                           {formatRupiah(hasil.comparison.ga_profit)}
                         </td>
                       </tr>

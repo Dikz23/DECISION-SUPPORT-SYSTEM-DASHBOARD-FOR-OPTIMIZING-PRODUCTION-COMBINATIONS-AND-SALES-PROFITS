@@ -15,14 +15,14 @@ export default function ConvergenceChart({ data }) {
     <section className="neu-flat rounded-3xl p-6 sm:p-7 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-800">
+          <h2 className="text-base sm:text-lg font-semibold text-slate-800">
             Kurva Konvergensi Algoritma Genetika
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Evolusi peningkatan nilai profit terbaik (fitness) dari generasi awal hingga akhir
           </p>
         </div>
-        <span className="neu-sm px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold text-indigo-600 self-start sm:self-auto">
+        <span className="neu-sm px-3.5 py-1.5 rounded-xl font-mono text-xs font-medium text-indigo-600 self-start sm:self-auto">
           FITNESS / GENERASI
         </span>
       </div>
@@ -34,7 +34,7 @@ export default function ConvergenceChart({ data }) {
             <XAxis
               dataKey="generasi"
               stroke="#64748b"
-              tick={{ fontSize: 11, fill: '#475569', fontFamily: 'JetBrains Mono' }}
+              tick={{ fontSize: 11, fill: '#475569', fontFamily: 'var(--font-sans)' }}
               tickLine={false}
               label={{
                 value: 'Generasi ke-',
@@ -46,7 +46,7 @@ export default function ConvergenceChart({ data }) {
             />
             <YAxis
               stroke="#64748b"
-              tick={{ fontSize: 11, fill: '#475569', fontFamily: 'JetBrains Mono' }}
+              tick={{ fontSize: 11, fill: '#475569', fontFamily: 'var(--font-sans)' }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(val) => `${(val / 1000000).toFixed(1)}jt`}
@@ -58,7 +58,7 @@ export default function ConvergenceChart({ data }) {
                 borderRadius: '16px',
                 boxShadow: '6px 6px 14px #c5cdd9, -6px -6px 14px #ffffff',
                 color: '#1e293b',
-                fontFamily: 'JetBrains Mono',
+                fontFamily: 'var(--font-sans)',
                 fontSize: '12px',
               }}
               formatter={(value) => [formatRupiah(value), 'Profit Terbaik']}
