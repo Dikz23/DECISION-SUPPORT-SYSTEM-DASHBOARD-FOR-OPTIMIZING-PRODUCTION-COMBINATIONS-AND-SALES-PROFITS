@@ -17,8 +17,10 @@ export default function App() {
   const [generasi, setGenerasi] = useState(300);
   const [populasi, setPopulasi] = useState(100);
   const [loading, setLoading] = useState(false);
-  const [baseline, setBaseline] = useState(null);
   const [hasil, setHasil] = useState(null);
+
+  /*
+  const [baseline, setBaseline] = useState(null);
 
   useEffect(() => {
     fetch('/api/baseline')
@@ -26,6 +28,7 @@ export default function App() {
       .then((data) => setBaseline(data))
       .catch((err) => console.error('Gagal memuat data baseline:', err));
   }, []);
+  */
 
   const jalankanOptimasi = async (e) => {
     e.preventDefault();
@@ -50,11 +53,13 @@ export default function App() {
   const jumlahVarianTerpilih =
     hasil?.recommendations?.filter((item) => item.jumlah_beli > 0).length || 0;
 
+  /*
   const maxProfitChart = baseline
     ? Math.max(...baseline.products.map((p) => p.profit_unit * p.max_demand), 1)
     : 1;
 
   const barColors = ['bg-indigo-500', 'bg-teal-500', 'bg-sky-500', 'bg-amber-500'];
+  */
 
   return (
     <div className="min-h-screen bg-[#e6ebf2] text-slate-800">
@@ -74,11 +79,11 @@ export default function App() {
               </p>
             </div>
           </div>
-          {/* ubah bagian header dikit */}
+
           <div className="neu-inset px-4 py-2 rounded-2xl flex items-center gap-2 self-start sm:self-auto">
             <span className="w-2.5 h-2.5 rounded-full bg-teal-500" />
             <span className="font-mono text-xs font-bold text-slate-700">
-              Algorithm genetik
+              NEUMORPHISM UI
             </span>
           </div>
         </div>
@@ -98,7 +103,8 @@ export default function App() {
           onReset={() => setHasil(null)}
         />
 
-        {/* TAMPILAN AWAL: PROFIL PRODUK & BASELINE */}
+        {/* TAMPILAN AWAL: PROFIL PRODUK & BASELINE (DI-HIDE PAKAI COMMENT) */}
+        {/*
         {baseline && !hasil && (
           <section className="neu-flat rounded-3xl p-6 sm:p-7 space-y-6">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -174,6 +180,7 @@ export default function App() {
             </div>
           </section>
         )}
+        */}
 
         {/* HASIL OPTIMASI GA + PERBANDINGAN BASELINE */}
         {hasil && (
